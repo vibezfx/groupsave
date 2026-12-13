@@ -19,33 +19,41 @@ const names = [
   "Grace Taylor",
   "Oliver Hayes",
 ];
+const numbers = [
+  "+44 7••• ••• 410",
+  "+1 2•• ••• 0411",
+  "+61 4•• ••• 412",
+  "+353 8• ••• 0413",
+  "+1 6•• ••• 0414",
+  "+44 7••• ••• 415",
+];
 const scenes = [
   [
-    "Global Design Summit",
-    "1,248 contacts",
+    "Weekend Market",
+    "500 participants",
     "Group list",
-    "1,248",
-    "collected contacts",
+    "500",
+    "numbers to review",
   ],
   [
     "Check for duplicates",
-    "1,248 contacts",
-    "Phonebook check",
-    "1,106",
-    "new contacts",
+    "500 entries",
+    "New contacts",
+    "400",
+    "73 saved · 27 duplicates",
   ],
   [
-    "Name your contacts",
-    "1,106 selected",
+    "Label your contacts",
+    "400 selected",
     "Name preview",
-    "Summit",
-    "contact prefix",
+    "Market",
+    "added to each name",
   ],
   [
     "Your contacts are ready",
-    "1,106 selected",
-    "Export complete",
-    "1,106",
+    "400 selected",
+    "Ready to import",
+    "400",
     "contacts in one file",
   ],
 ];
@@ -74,41 +82,56 @@ export function GroupPreview({ step }: { step: number }) {
         <div className="gp-list">
           <div className="gp-row">
             <Search />
-            Search contacts<span>Example list</span>
+            {step === 0 ? "WhatsApp group" : "Search contacts"}
+            <span>Example</span>
           </div>
           {names.map((name, i) => {
             const existing = step === 1 && (i === 1 || i === 4);
+            const duplicate = step === 1 && i === 4;
+            const replacement = step >= 2 && i === 1;
+            const visibleName = replacement
+              ? "Lucas Green"
+              : duplicate
+                ? names[0]
+                : name;
+            const number = replacement
+              ? "+1 3•• ••• 0416"
+              : numbers[duplicate ? 0 : i];
             return (
               <div
                 key={name}
                 className={"gp-row " + (existing ? "gp-skip" : "")}
               >
                 <i>
-                  {name
-                    .split(" ")
-                    .map((x) => x[0])
-                    .join("")}
+                  {step === 0
+                    ? "?"
+                    : visibleName
+                        .split(" ")
+                        .map((x) => x[0])
+                        .join("")}
                 </i>
                 <div>
                   <b>
-                    {step >= 2 ? "Summit · " : ""}
-                    {name}
+                    {step === 0
+                      ? number
+                      : (step >= 2 ? "Market · " : "") + visibleName}
                   </b>
-                  <small>
-                    {
-                      [
-                        "+44 7••• ••• 410",
-                        "+1 2•• ••• 0411",
-                        "+61 4•• ••• 412",
-                        "+353 8• ••• 0413",
-                        "+1 6•• ••• 0414",
-                        "+44 7••• ••• 415",
-                      ][i]
-                    }
-                  </small>
+                  <small>{step === 0 ? "Unsaved number" : number}</small>
                 </div>
                 <span>
-                  {existing ? "Already saved" : step === 1 ? "New" : <Check />}
+                  {step === 0 ? (
+                    "Unsaved"
+                  ) : existing ? (
+                    i === 4 ? (
+                      "Duplicate"
+                    ) : (
+                      "Already saved"
+                    )
+                  ) : step === 1 ? (
+                    "New"
+                  ) : (
+                    <Check />
+                  )}
                 </span>
               </div>
             );
@@ -133,17 +156,17 @@ export function GroupPreview({ step }: { step: number }) {
             {step === 0 ? (
               <>
                 <FileText />
-                Attendees.csv
+                Weekend Market.csv
               </>
             ) : step === 1 ? (
               <>
                 <Check />
-                142 skipped
+                100 skipped
               </>
             ) : step === 2 ? (
               <>
                 <ArrowRight />
-                Summit · Emily Carter
+                Market · Emily Carter
               </>
             ) : (
               <>
@@ -159,7 +182,7 @@ export function GroupPreview({ step }: { step: number }) {
                 "Review contacts",
                 "Keep new numbers",
                 "Apply prefix",
-                "Download VCF",
+                "Download .VCF",
               ][step]
             }
           </strong>
