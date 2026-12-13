@@ -12,7 +12,7 @@ const features: Feature[] = [
   {
     key: "groups",
     label: "Collect",
-    heading: "Save 1,248 group contacts in one go.",
+    heading: "1,248 contacts. Save them one by one?",
     mockup: <GroupPreview step={0} />,
   },
   {
@@ -24,24 +24,24 @@ const features: Feature[] = [
   {
     key: "names",
     label: "Name",
-    heading: "Know which Amaka is calling.",
+    heading: "Know which Emily is calling.",
     mockup: <GroupPreview step={2} />,
   },
   {
     key: "save",
     label: "Save",
-    heading: "Save hundreds of contacts at once.",
+    heading: "Hundreds of contacts. One VCF download.",
     mockup: <GroupPreview step={3} />,
   },
 ];
 const testimonials = [
   {
-    name: "The class rep",
+    name: "The event organiser",
     initials: "01",
     title: "Collect",
-    company: "One link for the whole class",
+    company: "One link for every attendee",
     quote:
-      "Please drop your number again. I can’t find it under all these ‘noted, sir’ messages.",
+      "You sent me your number yesterday. Now it’s 300 messages up the group chat.",
   },
   {
     name: "The group admin",
@@ -52,11 +52,11 @@ const testimonials = [
       "We’re in four groups together. How did I end up saving you four times?",
   },
   {
-    name: "The campus vendor",
+    name: "The shop owner",
     initials: "03",
     title: "Name",
     company: "Add a group prefix",
-    quote: "I have six Amakas in my phone. Which one ordered the blue bag?",
+    quote: "I’ve saved three people as Emily. Which one ordered the blue bag?",
   },
 ];
 export default function Landing() {

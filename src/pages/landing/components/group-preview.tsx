@@ -12,16 +12,16 @@ import {
 import "./group-preview.css";
 
 const names = [
-  "Amaka Obi",
-  "Chinedu Eze",
-  "Fatima Bello",
-  "Daniel Okoro",
-  "Grace James",
-  "Tobi Ade",
+  "Emily Carter",
+  "James Wilson",
+  "Olivia Bennett",
+  "Daniel Brooks",
+  "Grace Taylor",
+  "Oliver Hayes",
 ];
 const scenes = [
   [
-    "UNN Class of 2026",
+    "Global Design Summit",
     "1,248 contacts",
     "Group list",
     "1,248",
@@ -38,7 +38,7 @@ const scenes = [
     "Name your contacts",
     "1,106 selected",
     "Name preview",
-    "UNN 26",
+    "Summit",
     "contact prefix",
   ],
   [
@@ -64,7 +64,7 @@ export function GroupPreview({ step }: { step: number }) {
         <strong>Groups</strong>
         <span>History</span>
         <span>Settings</span>
-        <i>GV</i>
+        <i>AB</i>
       </div>
       <div className="gp-head">
         <b>{title}</b>
@@ -91,10 +91,21 @@ export function GroupPreview({ step }: { step: number }) {
                 </i>
                 <div>
                   <b>
-                    {step >= 2 ? "UNN 26 · " : ""}
+                    {step >= 2 ? "Summit · " : ""}
                     {name}
                   </b>
-                  <small>+234 80• ••• 041{i}</small>
+                  <small>
+                    {
+                      [
+                        "+44 7••• ••• 410",
+                        "+1 2•• ••• 0411",
+                        "+61 4•• ••• 412",
+                        "+353 8• ••• 0413",
+                        "+1 6•• ••• 0414",
+                        "+44 7••• ••• 415",
+                      ][i]
+                    }
+                  </small>
                 </div>
                 <span>
                   {existing ? "Already saved" : step === 1 ? "New" : <Check />}
@@ -122,7 +133,7 @@ export function GroupPreview({ step }: { step: number }) {
             {step === 0 ? (
               <>
                 <FileText />
-                Class list.csv
+                Attendees.csv
               </>
             ) : step === 1 ? (
               <>
@@ -132,7 +143,7 @@ export function GroupPreview({ step }: { step: number }) {
             ) : step === 2 ? (
               <>
                 <ArrowRight />
-                UNN 26 · Amaka Obi
+                Summit · Emily Carter
               </>
             ) : (
               <>

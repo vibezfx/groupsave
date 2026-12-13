@@ -24,7 +24,7 @@ const date = (d: string) =>
     dateStyle: "medium",
     timeStyle: "short",
     timeZone: "Africa/Lagos",
-  }) + " WAT";
+  }) + " UTC+1";
 const countdown = (d: string) => {
   const m = Math.ceil((Date.parse(d) - Date.now()) / 60000);
   return m > 0
@@ -404,7 +404,7 @@ function Dashboard({ user }: { user: any }) {
                         name="phone"
                         type="tel"
                         required
-                        placeholder="+234…"
+                        placeholder="Include country code, e.g. +44…"
                       />
                     </label>
                     <label>
@@ -466,7 +466,7 @@ function Dashboard({ user }: { user: any }) {
                 <div>
                   <b>{home.left} / 10 free today</b>
                   <small>
-                    Resets in {countdown(home.reset)} · midnight WAT
+                    Resets in {countdown(home.reset)} · 00:00 UTC+1
                   </small>
                 </div>
               </div>
@@ -568,7 +568,7 @@ function Dashboard({ user }: { user: any }) {
                         <input
                           name="title"
                           maxLength={70}
-                          placeholder="e.g. UNN Class of 2026"
+                          placeholder="e.g. Global Design Summit"
                           required
                         />
                       </label>
@@ -781,7 +781,7 @@ function Dashboard({ user }: { user: any }) {
                         value={prefix}
                         maxLength={30}
                         onChange={(e) => F(e.target.value)}
-                        placeholder="UNN 026"
+                        placeholder="Summit"
                       />
                     </label>
                     <small>
