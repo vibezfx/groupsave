@@ -567,7 +567,7 @@ export function SupabaseDataProvider({ children }: { children: ReactNode }) {
               phone: input.phone ?? null,
               location: input.location ?? null,
               birthday: input.birthday ?? null,
-              fun_facts: input.fun_facts ?? {},
+              fun_facts: { ...input.fun_facts },
               avatar_url: null,
             })
             .select()
@@ -643,7 +643,7 @@ export function SupabaseDataProvider({ children }: { children: ReactNode }) {
               phone: input.phone ?? null,
               location: input.location ?? null,
               birthday: input.birthday ?? null,
-              fun_facts: input.fun_facts ?? {},
+              fun_facts: { ...input.fun_facts },
               ...(input.avatar_url !== undefined ? { avatar_url: input.avatar_url } : {}),
               updated_at: new Date().toISOString(),
             })
