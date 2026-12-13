@@ -1,0 +1,21 @@
+name: GroupSave web checks
+on:
+  workflow_dispatch:
+  push:
+    paths: ['src/**', '.github/workflows/groupsave-check.yml']
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --legacy-peer-deps --no-save
+      - run: npx tsc --noEmit -p tsconfig.app.json --pretty false
+      - run: npm run build
