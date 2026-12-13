@@ -32,7 +32,7 @@ interface Tab {
   icon: Icon;
 }
 
-const tabs: Tab[] = [
+const demoTabs: Tab[] = [
   { label: "Overview", path: "/overview", icon: IconHome },
   { label: "Employees", path: "/employees", icon: IconUsers },
   { label: "Calendar", path: "/calendar", icon: IconCalendar },
@@ -62,6 +62,12 @@ export function WorkspaceTopBar02() {
   const navigate = useNavigate();
   // Demo-ness comes from useIsDemo() and nothing else — see src/lib/demo.ts.
   const isDemo = useIsDemo();
+  const tabs: Tab[] = isDemo ? demoTabs : [
+    { label:"Overview",path:"/overview",icon:IconHome },
+    { label:"Groups",path:"/groups",icon:IconUsers },
+    { label:"History",path:"/history",icon:IconCalendar },
+    { label:"Settings",path:"/settings",icon:IconSettings }
+  ];
   const avatarSrc = useSignedAvatarUrl(profile?.avatar_url);
 
   const handleSignOut = async () => {
@@ -70,12 +76,12 @@ export function WorkspaceTopBar02() {
   };
 
   return (
-    <header className="flex h-12 shrink-0 items-center justify-between px-4 lg:px-6">
+    <><header className="flex h-12 shrink-0 items-center justify-between px-4 lg:px-6">
       <Link
         to={`${prefix}/overview`}
         className="font-heading text-[21px] font-semibold leading-6 tracking-tight text-foreground"
       >
-        Team Directory
+        GroupSave
       </Link>
 
       <nav className="hidden items-center rounded-full bg-muted p-1 lg:flex">
@@ -103,7 +109,7 @@ export function WorkspaceTopBar02() {
 
       <div className="flex items-center gap-2">
         <Button asChild size="sm">
-          <Link to={`${prefix}/employees/new`}>
+          <Link to={isDemo ? "/demo/employees/new" : "/groups/new"}>
             <IconPlus className="size-4" />
             New
           </Link>
@@ -155,5 +161,6 @@ export function WorkspaceTopBar02() {
         </DropdownMenu>
       </div>
     </header>
+<nav className="flex shrink-0 justify-evenly px-2 lg:hidden">{tabs.map(tab=><Link key={tab.path} to={prefix+tab.path} className={cn("flex items-center gap-1 rounded-full px-2 py-2 text-xs",pathname.startsWith(prefix+tab.path)?"bg-primary text-primary-foreground":"text-muted-foreground")}>{tab.label}</Link>)}</nav></>
   );
 }

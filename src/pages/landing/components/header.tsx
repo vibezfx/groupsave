@@ -40,7 +40,7 @@ export function Header() {
           href="/"
           className="font-heading text-[21px] font-semibold leading-6 tracking-tight"
         >
-          Team Directory
+          GroupSave
         </a>
         <div className="flex items-center gap-1 sm:gap-2">
           <Button
@@ -65,7 +65,7 @@ export function Header() {
             <a href="/auth">Sign in</a>
           </Button>
           <Button asChild variant={onHero ? "secondary" : "default"}>
-            <a href="/auth">Get started</a>
+            <a href="/auth?signup=1">Get started</a>
           </Button>
         </div>
       </div>

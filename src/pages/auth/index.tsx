@@ -16,7 +16,7 @@ export default function Auth() {
   }
 
   if (user) {
-    return <Navigate to="/overview" replace />;
+    return <Navigate to={sessionStorage.getItem("gsReturn")||"/overview"} replace />;
   }
 
   return (
@@ -26,7 +26,7 @@ export default function Auth() {
           to="/"
           className="font-heading text-[21px] font-semibold leading-6 tracking-tight text-foreground"
         >
-          Team Directory
+          GroupSave
         </Link>
         <Button variant="ghost" asChild>
           <Link to="/">

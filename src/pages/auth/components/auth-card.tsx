@@ -13,17 +13,15 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/base/button";
 import { supabase } from "@/integrations/supabase/client";
-import { SocialAuthButtons } from "@/components/base/social-auth-buttons";
 
 export function AuthCard() {
   const navigate = useNavigate();
   const location = useLocation();
-  const from = (location.state as { from?: { pathname: string } })?.from?.pathname ?? "/overview";
+  const from = sessionStorage.getItem("gsReturn") || "/overview";
 
-  const [tab, setTab] = useState<"sign-in" | "sign-up">("sign-in");
+  const [tab, setTab] = useState<"sign-in" | "sign-up">(location.search.includes("signup=1")?"sign-up":"sign-in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
@@ -57,7 +55,7 @@ export function AuthCard() {
 
     setLoading(true);
 
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
@@ -76,7 +74,7 @@ export function AuthCard() {
       return;
     }
 
-    navigate("/overview", { replace: true });
+    if (!data.session) { toast.success("Check your email for a confirmation link."); setTab("sign-in"); return; } navigate(from,{replace:true});
   };
 
   const handleForgotPassword = async () => {
@@ -86,7 +84,7 @@ export function AuthCard() {
     }
     setError(null);
 
-    const { error } = await supabase.auth.resetPasswordForEmail(email);
+    const { error } = await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+"/reset"});
     if (error) {
       toast.error("Failed to send reset email");
       return;
@@ -105,8 +103,8 @@ export function AuthCard() {
         </CardTitle>
         <CardDescription>
           {isSignIn
-            ? "Sign in to your team directory"
-            : "Get started with Team Directory"}
+            ? "Sign in to your GroupSave account"
+            : "Get started with GroupSave"}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -123,19 +121,6 @@ export function AuthCard() {
           </TabsList>
 
           <div className="mt-6 space-y-4">
-            {/* The ONE brand-compliant SSO button set. Do not restyle or rebuild
-                inline — see docs/design/auth.md. */}
-            <SocialAuthButtons mode={isSignIn ? "signin" : "signup"} />
-
-            <div className="relative">
-              <div className="absolute inset-0 flex items-center">
-                <Separator className="w-full" />
-              </div>
-              <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-card px-2 text-muted-foreground">or</span>
-              </div>
-            </div>
-
             <TabsContent value="sign-in" className="mt-0 space-y-4">
               <form onSubmit={handleSignIn} className="space-y-4">
                 <div className="space-y-2">

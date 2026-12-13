@@ -1,4 +1,4 @@
-import { featureTabs, testimonials as seedTestimonials } from "@/data/seed";
+
 import { Header } from "./components/header";
 import { FeatureShowcase, type Feature } from "./components/feature-showcase-01";
 import { Testimonial02 } from "./components/testimonial-02";
@@ -18,24 +18,17 @@ const featureMockups: Record<string, React.ReactNode> = {
   overview: <OverviewMockup />,
 };
 
-const features: Feature[] = featureTabs.map((tab) => ({
-  key: tab.id,
-  label: tab.label,
-  heading: tab.description,
-  mockup: featureMockups[tab.id],
-}));
-
-const testimonials = seedTestimonials.map((t) => ({
-  name: t.author,
-  initials: t.author
-    .split(" ")
-    .map((n) => n[0])
-    .join(""),
-  title: t.title,
-  company: t.company,
-  quote: t.quote,
-}));
-
+const features: Feature[] = [
+ {key:"employees",label:"Groups",heading:"Keep your group contacts in one place.",mockup:featureMockups.employees},
+ {key:"profiles",label:"Contacts",heading:"Give every contact a name you’ll recognise.",mockup:featureMockups.profiles},
+ {key:"birthdays",label:"Access",heading:"Unlock one group for seven days.",mockup:featureMockups.birthdays},
+ {key:"overview",label:"Overview",heading:"See what you’ve saved and what’s new.",mockup:featureMockups.overview},
+];
+const testimonials = [
+ {name:"Collect contacts",initials:"01",title:"Step 1",company:"GroupSave",quote:"Share a link in your WhatsApp group so members can add their own details."},
+ {name:"Review your list",initials:"02",title:"Step 2",company:"GroupSave",quote:"Compare your phonebook and skip numbers you’ve already saved."},
+ {name:"Save to your phone",initials:"03",title:"Step 3",company:"GroupSave",quote:"Add a group prefix, then download your contacts in one file."},
+];
 export default function Landing() {
   return (
     <>
@@ -47,8 +40,9 @@ export default function Landing() {
         <Testimonial02 testimonials={testimonials} />
       </div>
       <Cta01
-        heading="Your team deserves better than a spreadsheet."
-        primaryCta={{ label: "Get started →", href: "/auth" }}
+        heading="Save 10 contacts free every day."
+        subtitle="₦900 unlocks unlimited exports from one group for seven days. No automatic renewal."
+        primaryCta={{ label: "Get started →", href: "/auth?signup=1" }}
       />
       <Footer />
     </>

@@ -38,16 +38,16 @@ export function Blankslate() {
             </div>
             <div className="space-y-1">
               <h3 className="text-sm font-semibold text-foreground">
-                No team members yet
+                No groups yet
               </h3>
               <p className="text-sm text-muted-foreground">
-                Add your first team member to get started.
+                Collect contacts with a link or import a file.
               </p>
             </div>
             <Button asChild>
-              <Link to={`${prefix}/employees/new`}>
+              <Link to={prefix ? "/demo/employees/new" : "/groups/new"}>
                 <IconPlus className="size-4" />
-                Add your first team member
+                Create your first group
               </Link>
             </Button>
           </CardContent>
