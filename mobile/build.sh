@@ -4,6 +4,7 @@ npm install --no-save --legacy-peer-deps @capacitor/core@7 @capacitor/android@7 
 echo "import { registerPlugin } from '@capacitor/core'; (window as any).gsPhonebook = registerPlugin('GroupPhonebook');" > src/native.ts
 sed -i "1i import './native';" src/main.tsx
 npm run build
+test -s dist/app.webmanifest
 test -s dist/index.html
 printf '{"appId":"ng.groupsave.app","appName":"GroupSave","webDir":"dist"}' > capacitor.config.json
 npx cap add android

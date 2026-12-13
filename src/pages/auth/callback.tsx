@@ -53,7 +53,8 @@ export default function AuthCallback() {
       } = await supabase.auth.getSession();
 
       if (session) {
-        navigate(DEFAULT_AUTHED_ROUTE, { replace: true });
+        const pending = sessionStorage.getItem("gsReturn");
+        navigate(pending?.startsWith("/groups?") ? pending : DEFAULT_AUTHED_ROUTE, { replace: true });
       } else {
         setFailed(true);
       }
@@ -82,3 +83,4 @@ export default function AuthCallback() {
     </div>
   );
 }
+

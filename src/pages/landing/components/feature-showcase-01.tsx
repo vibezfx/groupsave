@@ -112,10 +112,13 @@ export function FeatureShowcase({
           {/* Rotating H1 — the only heading on the page. Re-mounts per tab for fade-up. */}
           <h1
             key={activeIndex}
-            className="mx-auto mb-8 max-w-3xl text-balance text-center text-black motion-safe:animate-fade-up"
+            className="mx-auto mb-4 max-w-3xl text-balance text-center text-black motion-safe:animate-fade-up"
           >
             {features[activeIndex]?.heading}
           </h1>
+          <p className="mx-auto mb-7 max-w-xl text-balance px-3 text-center text-base font-medium leading-relaxed text-black/80">
+            Extract and save contacts in bulk from a group list. Import a CSV or VCF, or share a link in your WhatsApp group so members can add their numbers.
+          </p>
 
           {/* Tab nav */}
           <nav
@@ -187,3 +190,4 @@ export function FeatureShowcase({
     </section>
   );
 }
+

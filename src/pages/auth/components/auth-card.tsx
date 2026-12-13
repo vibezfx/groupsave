@@ -1,3 +1,4 @@
+import {SocialAuthButtons} from "@/components/base/social-auth-buttons";
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { IconLoader2 } from "@tabler/icons-react";
@@ -121,6 +122,8 @@ export function AuthCard() {
           </TabsList>
 
           <div className="mt-6 space-y-4">
+            <SocialAuthButtons providers={["google"]} mode={isSignIn?"signin":"signup"} />
+            <div className="flex items-center gap-3 text-xs text-muted-foreground"><span className="h-px flex-1 bg-border"/>or use email<span className="h-px flex-1 bg-border"/></div>
             <TabsContent value="sign-in" className="mt-0 space-y-4">
               <form onSubmit={handleSignIn} className="space-y-4">
                 <div className="space-y-2">

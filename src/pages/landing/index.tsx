@@ -1,33 +1,63 @@
-
 import { Header } from "./components/header";
-import { FeatureShowcase, type Feature } from "./components/feature-showcase-01";
+import {
+  FeatureShowcase,
+  type Feature,
+} from "./components/feature-showcase-01";
 import { Testimonial02 } from "./components/testimonial-02";
 import { Cta01 } from "./components/cta-01";
 import { Footer } from "./components/footer";
-import {
-  DirectoryMockup,
-  ProfilesMockup,
-  BirthdaysMockup,
-  OverviewMockup,
-} from "./components/mockups";
-
-const featureMockups: Record<string, React.ReactNode> = {
-  employees: <DirectoryMockup />,
-  profiles: <ProfilesMockup />,
-  birthdays: <BirthdaysMockup />,
-  overview: <OverviewMockup />,
-};
+import { GroupPreview } from "./components/group-preview";
 
 const features: Feature[] = [
- {key:"employees",label:"Groups",heading:"Keep your group contacts in one place.",mockup:featureMockups.employees},
- {key:"profiles",label:"Contacts",heading:"Give every contact a name you’ll recognise.",mockup:featureMockups.profiles},
- {key:"birthdays",label:"Access",heading:"Unlock one group for seven days.",mockup:featureMockups.birthdays},
- {key:"overview",label:"Overview",heading:"See what you’ve saved and what’s new.",mockup:featureMockups.overview},
+  {
+    key: "groups",
+    label: "Collect",
+    heading: "Save 1,248 group contacts in one go.",
+    mockup: <GroupPreview step={0} />,
+  },
+  {
+    key: "duplicates",
+    label: "Filter",
+    heading: "Skip the numbers you’ve already saved.",
+    mockup: <GroupPreview step={1} />,
+  },
+  {
+    key: "names",
+    label: "Name",
+    heading: "Know which Amaka is calling.",
+    mockup: <GroupPreview step={2} />,
+  },
+  {
+    key: "save",
+    label: "Save",
+    heading: "Save hundreds of contacts at once.",
+    mockup: <GroupPreview step={3} />,
+  },
 ];
 const testimonials = [
- {name:"Collect contacts",initials:"01",title:"Step 1",company:"GroupSave",quote:"Share a link in your WhatsApp group so members can add their own details."},
- {name:"Review your list",initials:"02",title:"Step 2",company:"GroupSave",quote:"Compare your phonebook and skip numbers you’ve already saved."},
- {name:"Save to your phone",initials:"03",title:"Step 3",company:"GroupSave",quote:"Add a group prefix, then download your contacts in one file."},
+  {
+    name: "The class rep",
+    initials: "01",
+    title: "Collect",
+    company: "One link for the whole class",
+    quote:
+      "Please drop your number again. I can’t find it under all these ‘noted, sir’ messages.",
+  },
+  {
+    name: "The group admin",
+    initials: "02",
+    title: "Filter",
+    company: "Skip numbers already saved",
+    quote:
+      "We’re in four groups together. How did I end up saving you four times?",
+  },
+  {
+    name: "The campus vendor",
+    initials: "03",
+    title: "Name",
+    company: "Add a group prefix",
+    quote: "I have six Amakas in my phone. Which one ordered the blue bag?",
+  },
 ];
 export default function Landing() {
   return (
