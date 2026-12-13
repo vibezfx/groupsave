@@ -327,3 +327,13 @@ progress {
     gap: 6px;
   }
 }
+.brand img {
+  height: 36px;
+  width: 36px;
+}
+.person {
+  overflow-wrap: anywhere;
+}
+.line .action {
+  margin: 0;
+}

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { supabase as db } from "./integrations/supabase/client";
-import { parse, formatFile, normalize, Person } from "./contacts";
+import { parse, formatFile, normalize, digest, Person } from "./contacts";
 import {
   Users,
   History,
@@ -15,9 +15,12 @@ import {
   ChevronLeft,
   Search,
 } from "lucide-react";
+const native = (window as any).gsPhonebook;
 const params = new URLSearchParams(location.search),
   token = params.get("join"),
-  base = location.origin + "/",
+  base = native
+    ? import.meta.env.VITE_GROUPSAVE_URL || ""
+    : location.origin + "/",
   ref = params.get("reference");
 const brand = (
   <div className="brand">
@@ -221,7 +224,9 @@ export default function App() {
                         ? await db.auth.signUp({
                             email,
                             password,
-                            options: { emailRedirectTo: redirect },
+                            options: {
+                              emailRedirectTo: base ? redirect : undefined,
+                            },
                           })
                         : await db.auth.signInWithPassword({ email, password });
                   if (error) throw error;
@@ -424,14 +429,45 @@ function Dashboard({ user }: { user: any }) {
       </label>
     );
   }
-  async function download() {
+  async function compareDevice() {
+    const { numbers } = await native.compare();
+    const hashes = await Promise.all(
+      numbers.map((n: string) => digest(user.id + n)),
+    );
+    B(new Set<string>(hashes));
+    choose([]);
+    say(hashes.length + " numbers compared on this device.");
+  }
+  async function download(direct = false) {
     if (!g || !chosen.length || chosen.length > cap) return;
+    if (direct) {
+      if (
+        !window.confirm(
+          "Save " +
+            chosen.length +
+            " contacts to this phone? Existing numbers will be skipped.",
+        )
+      )
+        return;
+      await native.prepare();
+    }
     request.current ||= crypto.randomUUID();
     const result: Person[] = await api("export", {
       gid,
       request: request.current,
       ids: chosen.map((c) => c.id),
     });
+    if (direct) {
+      const people = (g.kind === "invite" ? result : chosen).map((r) => ({
+        name: (prefix + " " + r.name).trim(),
+        phone: r.phone,
+      }));
+      const { saved } = await native.save({ people });
+      choose([]);
+      await refresh();
+      say(saved + " contacts saved. " + (people.length - saved) + " skipped.");
+      return;
+    }
     const body = formatFile(g.kind === "invite" ? result : chosen, prefix, fmt);
     const url = URL.createObjectURL(
       new Blob([body], { type: fmt === "CSV" ? "text/csv" : "text/vcard" }),
@@ -599,6 +635,11 @@ function Dashboard({ user }: { user: any }) {
                   to skip previous downloads. Contacts submitted by invitation
                   are stored in the group.
                 </p>
+                {native && (
+                  <button disabled={busy} onClick={() => run(compareDevice)}>
+                    Compare device contacts
+                  </button>
+                )}
                 {importer(true)}
                 {phone.size > 0 && (
                   <button onClick={() => B(new Set())}>
@@ -713,7 +754,12 @@ function Dashboard({ user }: { user: any }) {
               <div className="grid">
                 <section>
                   <h2>Group contacts</h2>
-                  {g.kind === "invite" ? (
+                  {g.kind === "invite" && native && !base ? (
+                    <p>
+                      Invite links become available once a public website is
+                      configured.
+                    </p>
+                  ) : g.kind === "invite" ? (
                     <>
                       <div className="line">
                         <a
@@ -829,6 +875,11 @@ function Dashboard({ user }: { user: any }) {
                 </section>
                 <section>
                   <h2>Save contacts</h2>
+                  {native && (
+                    <button disabled={busy} onClick={() => run(compareDevice)}>
+                      Compare device contacts
+                    </button>
+                  )}
                   {importer(true)}
                   <small>
                     {phone.size
@@ -873,11 +924,20 @@ function Dashboard({ user }: { user: any }) {
                   <button
                     disabled={busy || !chosen.length || chosen.length > cap}
                     className="primary wide"
-                    onClick={() => run(download)}
+                    onClick={() => run(() => download())}
                   >
                     <Download />
                     Export {chosen.length} contacts
                   </button>
+                  {native && (
+                    <button
+                      className="primary wide"
+                      disabled={busy || !chosen.length || chosen.length > cap}
+                      onClick={() => run(() => download(true))}
+                    >
+                      Save directly to phone
+                    </button>
+                  )}
                   {file && (
                     <a download={"GroupSave." + fmt.toLowerCase()} href={file}>
                       Download last file again

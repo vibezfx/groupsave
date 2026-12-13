@@ -1,0 +1,29 @@
+name: GroupSave Android test build
+on:
+  workflow_dispatch:
+  push:
+    paths: ['mobile/**', '.github/workflows/groupsave-android.yml']
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: bash mobile/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GroupSave-Android-Test
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
